@@ -1,0 +1,19 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: patrol
+      POSTGRES_USER: patrol
+      POSTGRES_PASSWORD: patrol
+    ports:
+      - "5432:5432"
+    volumes:
+      - patrol-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U patrol -d patrol"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  patrol-postgres:
